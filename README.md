@@ -11,7 +11,9 @@ The dots drift, move out of the way of your cursor or finger, and ripple out fro
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-2B7A55.svg)
 ![React or plain JS](https://img.shields.io/badge/works%20with-React%20%7C%20plain%20HTML-1A5FD0.svg)
 
-<img src="assets/preview.png" alt="The word Monogram drawn as a grid of dots, fading from dark brown on the left to light gold on the right" width="100%">
+**[Try the live demo →](https://rmagdaleena2508-01.github.io/dot-monogram/examples/)**
+
+<a href="https://rmagdaleena2508-01.github.io/dot-monogram/examples/"><img src="assets/preview.png" alt="The word Monogram drawn as a grid of dots, fading from dark brown on the left to light gold on the right" width="100%"></a>
 
 </div>
 
@@ -140,8 +142,8 @@ dots wait for the font, so they never change shape after it loads.
 
 ## Try the demo
 
-Open [`examples/index.html`](examples/index.html) in a browser. You can type any word
-and play with it. It follows your system's light or dark mode.
+Open the **[live demo](https://rmagdaleena2508-01.github.io/dot-monogram/examples/)**, or open [`examples/index.html`](examples/index.html) in a
+browser. You can type any word and play with it. It follows your system's light or dark mode.
 
 ## What's inside
 
