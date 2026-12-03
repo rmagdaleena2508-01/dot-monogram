@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Monogram demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F2EE; --ink: #141414; --muted: rgba(20,20,20,.6); --hair: rgba(20,20,20,.1);
+    /* "Autumn ridge", tuned for 3:1 contrast on the light page */
+    --dot-0: #24160F; --dot-25: #5D2E1C; --dot-50: #A45631; --dot-75: #B76831; --dot-100: #C27B23;
+    --accent: #1A5FD0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110; --ink: #F2EFEA; --muted: rgba(242,239,234,.6); --hair: rgba(242,239,234,.12);
+      --dot-0: #8A5537; --dot-25: #A8673F; --dot-50: #C47A45; --dot-75: #DA9C68; --dot-100: #EAC08C;
+      --accent: #7FA8F5;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 500 15px/1.5 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1040px; margin: 0 auto; padding: 64px 20px 96px; display: grid; gap: 64px; }
+  header p { color: var(--muted); margin-top: 8px; max-width: 40em; }
+  h1 { font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
+  .row { display: grid; gap: 32px; }
+  @media (min-width: 768px) { .row { grid-template-columns: 2fr 1fr; align-items: center; } }
+  label { display: grid; gap: 8px; color: var(--muted); max-width: 320px; }
+  input { font: inherit; color: var(--ink); background: transparent; border: 0; box-shadow: inset 0 0 0 1px var(--hair); border-radius: 10px; height: 44px; padding: 0 14px; }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dot Monogram</h1>
+    <p>Move your cursor over the dots, or drag a finger across them. Click or tap to send a ring.</p>
+  </header>
+
+  <div id="word"></div>
+
+  <div class="row">
+    <label>Change the word
+      <input id="text" value="Monogram" maxlength="14" autocomplete="off">
+    </label>
+    <div id="letter" style="max-width:220px;justify-self:end;width:100%;color:var(--ink)"></div>
+  </div>
+
+  <small>Plain JavaScript, no dependencies: <code>templates/dot-monogram.js</code></small>
+</main>
+
+<script src="../templates/dot-monogram.js"></script>
+<script>
+  const gradient = ['var(--dot-0)', 'var(--dot-25)', 'var(--dot-50)', 'var(--dot-75)', 'var(--dot-100)']
+  const word = document.getElementById('word')
+  let destroy = null
+
+  function mountWord(text) {
+    if (destroy) destroy()
+    word.innerHTML = ''
+    const aspect = Math.max(1.2, text.length * 0.46)
+    destroy = mountDotMonogram(word, { text, aspect, resolution: 96, fontWeight: 700, gradient })
+  }
+  mountWord('Monogram')
+
+  let t = 0
+  document.getElementById('text').addEventListener('input', (e) => {
+    clearTimeout(t)
+    t = setTimeout(() => mountWord(e.target.value.trim() || 'Aa'), 250)
+  })
+
+  mountDotMonogram(document.getElementById('letter'), { text: 'M', aspect: 1, resolution: 40, fontWeight: 700 })
+</script>
+</body>
+</html>
